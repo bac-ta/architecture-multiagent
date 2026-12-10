@@ -1,4 +1,4 @@
-# landingpage-multi-agents
+# Architecture-multi-agents
 
 A multi-agent system (LangGraph) that writes code in a git repository, mainly landing pages.
 The agents work in a **separate git worktree**, so the original repository is never touched.
@@ -48,7 +48,7 @@ The target must be a git repository with at least one commit:
 ```bash
 mkdir -p ~/Workspaces/my-landing && cd ~/Workspaces/my-landing
 git init
-cp ~/Workspaces/Python/landingpage-multi-agents/examples/agent.static.yaml .agent.yaml
+cp ~/Workspaces/Python/Architecture-multi-agents/examples/agent.static.yaml .agent.yaml
 git add . && git commit -m "init"
 ```
 
@@ -59,7 +59,7 @@ Pick the matching template from `examples/`:
 ### 2. Run the agents
 
 ```bash
-cd ~/Workspaces/Python/landingpage-multi-agents
+cd ~/Workspaces/Python/Architecture-multi-agents
 source .venv/bin/activate
 python main.py --repo ~/Workspaces/my-landing \
   --task "Build a landing page for a coffee shop: hero, menu, opening hours, contact form." \
