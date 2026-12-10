@@ -1,0 +1,7 @@
+langgraph
+langchain-core
+langchain-ollama
+python-dotenv
+pyyaml
+# Visual preview check (verifier). After installing, run: playwright install chromium
+playwright

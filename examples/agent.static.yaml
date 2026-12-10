@@ -1,0 +1,28 @@
+# Plain HTML/CSS/JS landing page, no build step.
+# Copy to `.agent.yaml` in the root of the target repository.
+
+# html-validate is fetched by npx on first use (needs network once).
+lint_cmd: "npx --yes html-validate@9 \"**/*.html\""
+test_cmd: ""
+
+conventions: |
+  - Plain HTML5, CSS and vanilla JavaScript. No frameworks, no build step.
+  - Entry point is index.html at the repository root.
+  - Styles in css/, scripts in js/, images in assets/.
+  - Mobile-first responsive layout; must work at 390px wide without horizontal scroll.
+  - Semantic HTML, every <img> has alt text, every page has <title> and meta description.
+
+protected_paths:
+  - .github/
+
+# The coder may run these programs (first word of the command).
+allowed_commands: ["ls"]
+
+preview:
+  enabled: true
+  static_dir: "."
+  pages: ["/"]
+  viewports: [[1280, 800], [390, 844]]
+  fail_on_console_errors: true
+
+cmd_timeout: 300

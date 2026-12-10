@@ -1,0 +1,32 @@
+# Vite project (vanilla / React / Vue ...). Copy to `.agent.yaml` in the target repo.
+
+# Runs before lint/test on every verification: installs what package.json declares.
+setup_cmd: "npm install --no-audit --no-fund"
+lint_cmd: "npm run lint --if-present"
+test_cmd: "npm run build"
+
+conventions: |
+  - Vite + TypeScript. Source in src/, static files in public/.
+  - package.json must define "build"; "lint" is optional.
+  - .gitignore must list node_modules/ and dist/.
+  - Mobile-first responsive layout; must work at 390px wide without horizontal scroll.
+
+protected_paths:
+  - .github/
+  - node_modules/
+  - dist/
+
+# NOTE: `npm run <script>` executes whatever package.json says, i.e. code the coder
+# wrote. Commands run in the worktree but are not otherwise sandboxed.
+allowed_commands: ["npm", "ls"]
+
+preview:
+  enabled: true
+  # Serves the production build. {port} is replaced with a free port.
+  serve_cmd: "npx vite preview --host 127.0.0.1 --strictPort --port {port}"
+  pages: ["/"]
+  viewports: [[1280, 800], [390, 844]]
+  startup_timeout: 60
+  fail_on_console_errors: true
+
+cmd_timeout: 600
